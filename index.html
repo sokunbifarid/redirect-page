@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get("code");
+
+  if (code && window.opener) {
+    window.opener.postMessage(
+      { type: "oauth_code", code: code },
+      "*"
+    );
+    window.close();
+  }
+</script>
+</body>
+</html>
