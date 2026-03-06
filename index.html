@@ -1,17 +1,25 @@
 <!DOCTYPE html>
 <html>
+<head>
+<title>OAuth Redirect</title>
+</head>
 <body>
-<script>
-  const params = new URLSearchParams(window.location.search);
-  const code = params.get("code");
 
-  if (code && window.opener) {
-    window.opener.postMessage(
-      { type: "oauth_code", code: code },
-      "*"
-    );
+Signing you in...
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const code = params.get("code");
+
+if (code) {
+    window.opener.postMessage({
+        type: "oauth_code",
+        code: code
+    }, "*");
+
     window.close();
-  }
+}
 </script>
+
 </body>
 </html>
