@@ -1,25 +1,24 @@
-<!DOCTYPE html>
-<html>
-<head>
-<title>OAuth Redirect</title>
-</head>
-<body>
-
-Signing you in...
-
 <script>
 const params = new URLSearchParams(window.location.search);
 const code = params.get("code");
 
-if (code) {
-    window.opener.postMessage({
-        type: "oauth_code",
-        code: code
-    }, "*");
+console.log("OAuth params:", window.location.search);
+console.log("OAuth code:", code);
 
-    window.close();
+if (code) {
+    console.log("Sending code to opener");
+
+    if (window.opener) {
+        window.opener.postMessage({
+            type: "oauth_code",
+            code: code
+        }, "*");
+    } else {
+        console.log("No opener window!");
+    }
+
+    setTimeout(() => window.close(), 500);
+} else {
+    console.log("No code found in URL");
 }
 </script>
-
-</body>
-</html>
